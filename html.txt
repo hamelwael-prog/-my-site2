@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>سيرة عمر بن الخطاب رضي الله عنه</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: radial-gradient(circle at top left, #0f172a, #020617 55%, #000000 100%);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-strong: #0ea5e9;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+    }
+
+    html, body {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      background:
+        radial-gradient(circle at top right, rgba(56,189,248,0.12), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(52,211,153,0.08), transparent 55%),
+        var(--bg-main);
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow:
+        0 18px 60px rgba(15, 23, 42, 0.7),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(22px);
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.95));
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.85);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #7dd3fc, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-primary {
+      position: relative;
+      border-radius: 999px;
+      padding: 0.6rem 1.6rem;
+      font-weight: 600;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.9);
+      background: radial-gradient(circle at top left, #38bdf8, #0ea5e9);
+      color: #0b1120;
+      box-shadow:
+        0 14px 35px rgba(8, 47, 73, 0.9),
+        0 0 25px rgba(56, 189, 248, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.5), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow:
+        0 18px 40px rgba(8, 47, 73, 1),
+        0 0 35px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.15), rgba(15, 23, 42, 0.9));
+      color: #e5e7eb;
+      font-weight: 500;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.25), rgba(15, 23, 42, 0.96));
+      border-color: rgba(209, 213, 219, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .section-anchor {
+      scroll-margin-top: 110px;
+    }
+
+    .timeline-line {
+      background: linear-gradient(to bottom, transparent, #38bdf8, transparent);
+    }
+
+    .nav-blur {
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.85));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav-link {
+      position: relative;
+      padding-inline: 0.4rem;
+      padding-block: 0.3rem;
+      border-radius: 999px;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      transition: color 0.18s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      inset-inline: 14%;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #facc15);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link.active {
+      color: #e0f2fe;
+    }
+
+    .badge-soft {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      padding-inline: 0.55rem;
+      padding-block: 0.15rem;
+      font-size: 0.72rem;
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .accordion-item {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.98), rgba(17, 24, 39, 0.96));
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .accordion-item.active {
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 1), rgba(12, 19, 35, 0.98));
+    }
+
+    .accordion-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.28s ease;
+    }
+
+    .accordion-body.open {
+      opacity: 1;
+    }
+
+    .quote-card {
+      border-radius: 1rem;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.13), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.7rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(55, 65, 81, 1);
+      color: #e5e7eb;
+    }
+
+    .mobile-nav-panel {
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.95);
+    }
+
+    .reading-indicator {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      height: 2px;
+      background: transparent;
+      z-index: 50;
+    }
+
+    .reading-indicator-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #22c55e, #38bdf8, #facc15);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      transition: width 0.1s linear;
+    }
+
+    @keyframes float-soft {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .floating-badge {
+      animation: float-soft 4.5s ease-in-out infinite;
+    }
+
+    @media (max-width: 640px) {
+      .hero-grid {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body class="page-shell text-slate-100">
+  <!-- Reading Progress -->
+  <div class="reading-indicator">
+    <div id="readingBar" class="reading-indicator-bar"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 nav-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-4">
+      <div class="flex items-center gap-3">
+        <div class="pill px-3 py-1.5 flex items-center gap-2">
+          <div class="h-7 w-7 rounded-full bg-sky-500/10 flex items-center justify-center border border-sky-400/70 shadow-md shadow-sky-500/35">
+            <span class="text-sky-300 text-xl font-semibold">ع</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs text-slate-300/80">سِيَرُ الْخُلَفَاءِ</span>
+            <span class="text-[0.8rem] font-semibold text-sky-100">عُمَرُ بْنُ الْخَطَّابِ</span>
+          </div>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-5 text-sm">
+        <a href="#intro" class="nav-link active">البداية</a>
+        <a href="#stands" class="nav-link">مواقف حاسمة</a>
+        <a href="#justice" class="nav-link">العدل والمال</a>
+        <a href="#leadership" class="nav-link">الحكمة والقيادة</a>
+        <a href="#personal" class="nav-link">الحياة الخاصة</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="btn-ghost hidden sm:inline-flex items-center gap-2 text-xs">
+          <span id="themeIcon" class="text-amber-200">☾</span>
+          <span id="themeLabel">وضع القراءة الليلي</span>
+        </button>
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-500/70 bg-slate-900/60 text-slate-100 shadow-lg shadow-slate-900/80">
+          <svg id="mobileMenuIconOpen" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="mobileMenuIconClose" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <!-- Mobile nav panel -->
+    <div id="mobileNavPanel" class="md:hidden px-4 pb-3 hidden">
+      <div class="mobile-nav-panel px-4 py-3">
+        <div class="flex flex-wrap gap-2 text-xs mb-2 text-slate-400/90">
+          <span class="badge-soft">سيرة</span>
+          <span class="badge-soft">خلافة راشدة</span>
+          <span class="badge-soft">عدالة</span>
+        </div>
+        <div class="flex flex-col gap-1 text-sm">
+          <a href="#intro" class="nav-link block py-1.5">البداية</a>
+          <a href="#stands" class="nav-link block py-1.5">مواقف حاسمة</a>
+          <a href="#justice" class="nav-link block py-1.5">العدل والمال</a>
+          <a href="#leadership" class="nav-link block py-1.5">الحكمة والقيادة</a>
+          <a href="#personal" class="nav-link block py-1.5">الحياة الخاصة</a>
+        </div>
+        <button id="themeToggleMobile" class="btn-ghost w-full mt-3 flex items-center justify-center gap-2 text-xs">
+          <span id="themeIconMobile" class="text-amber-200">☾</span>
+          <span id="themeLabelMobile">وضع القراءة الليلي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-24 sm:pt-28 pb-16 sm:pb-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-4">
+      <!-- Hero -->
+      <section id="intro" class="section-anchor hero-grid grid gap-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1.1fr)] items-center mb-14 sm:mb-20">
+        <div class="fade-in-up visible">
+          <div class="inline-flex items-center gap-3 mb-4 pill px-3.5 pr-4 py-1.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-400/70 text-emerald-200 text-sm shadow shadow-emerald-500/40">
+              ﷺ
+            </span>
+            <div class="flex flex-col text-[0.72rem] text-slate-200">
+              <span>سيرة عمر بن الخطاب رضي الله عنه</span>
+              <span class="text-sky-200/95">العدل، الشجاعة، الرحمة، والحكمة في القيادة</span>
+            </div>
+          </div>
+          <h1 class="mt-1 mb-4 text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-relaxed gradient-text">
+            نموذج الخلافة الراشدة: عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ
+          </h1>
+          <p class="text-sm sm:text-base leading-8 text-slate-200/90">
+            وُلِدَ عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ شَامِخًا بَيْنَ قَوْمِهِ، فَجَمَعَ بَيْنَ الشَّجَاعَةِ وَالْحِكْمَةِ،
+            وَبَيْنَ الْحَزْمِ وَالرَّحْمَةِ، فَكَانَ قُدْوَةً فِي الْقِيَادَةِ وَالْعَدْلِ وَتَقْدِيمِ رِضَا اللَّهِ عَلَى كُلِّ اعْتِبَارٍ.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button class="btn-primary flex items-center gap-2 text-sm" onclick="document.getElementById('stands').scrollIntoView({behavior:'smooth'})">
+              قراءة المواقف الحاسمة
+              <span class="text-base">↓</span>
+            </button>
+            <button class="btn-ghost flex items-center gap-2 text-xs sm:text-sm" onclick="document.getElementById('justice').scrollIntoView({behavior:'smooth'})">
+              مسار العدل والمال العام
+            </button>
+            <div class="flex items-center gap-2 text-[0.7rem] text-slate-300/80 mt-1">
+              <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.85)]"></span>
+              <span>نص عربي مُحَسَّن لِوَضْعِ الْقِرَاءَةِ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Card -->
+        <aside class="glass-card p-5 sm:p-6 fade-in-up visible">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-semibold text-slate-50 mb-1">ملامح شخصية عمر رضي الله عنه</h2>
+              <p class="text-xs sm:text-sm text-slate-300 leading-6">
+                خلاصة مركزة تُظهِر توازن شخصيته بين الحزم والرحمة، والقوة والخشية.
+              </p>
+            </div>
+            <div class="floating-badge chip border-emerald-400/80 bg-emerald-500/10 text-[0.7rem]">
+              قدوة خالدة
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="quote-card p-3 sm:p-3.5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="chip text-[0.65rem] border-sky-400/70 bg-sky-500/10">القلب والغيرة</span>
+              </div>
+              <p class="leading-6 text-slate-100/95 text-[0.78rem] sm:text-[0.8rem]">
+                مُتَوَقِّدٌ بِالْغَيْرَةِ عَلَى دِينِ اللَّهِ، شَدِيدٌ فِي الْحَقِّ، لَا يَرْضَى بِالْبَاطِلِ، مَعَ خُضُوعٍ تَامٍّ لِحُكْمِ اللَّهِ وَرِضَاهُ.
+              </p>
+            </div>
+            <div class="quote-card p-3 sm:p-3.5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="chip text-[0.65rem] border-amber-400/70 bg-amber-500/10">القيادة والعدل</span>
+              </div>
+              <p class="leading-6 text-slate-100/95 text-[0.78rem] sm:text-[0.8rem]">
+                حَازِمٌ فِي الْقَرَارِ، رَحِيمٌ فِي التَّطْبِيقِ، يَحْفَظُ الدِّمَاءَ، وَيُقَدِّمُ الْمَصْلَحَةَ الْعَامَّةَ عَلَى كُلِّ مَنْصِبٍ أَوْ شَخْصٍ.
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-2 text-[0.75rem] text-slate-300/90">
+            <div class="flex flex-wrap gap-2">
+              <span class="chip">عدالة</span>
+              <span class="chip">قوة في الحق</span>
+              <span class="chip">رحمة وحكمة</span>
+            </div>
+            <span class="text-sky-200/95">سيرة ملهمة لكل قائد ومربٍّ</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Stands Section -->
+      <section id="stands" class="section-anchor mb-14 sm:mb-20 fade-in-up">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-slate-50 mb-1">مواقف حاسمة في نصرة الحق</h2>
+            <p class="text-sm sm:text-base text-slate-300">
+              مَشَاهِدُ تُجَسِّدُ انْتِصَارَهُ لِدِينِ اللَّهِ، وَتَزَاوُجَ الشِّدَّةِ فِي الْحَقِّ مَعَ الرَّحْمَةِ فِي التَّطْبِيقِ.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <span class="badge-soft">غزوات</span>
+            <span class="badge-soft">مواقف مع النبي ﷺ</span>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1.1fr)]">
+          <!-- Timeline -->
+          <div class="glass-card p-5 sm:p-6">
+            <div class="relative">
+              <div class="absolute inset-y-3 right-4 w-px timeline-line opacity-70"></div>
+              <div class="space-y-5">
+                <!-- حاطب -->
+                <div class="relative pl-0 pr-10">
+                  <div class="absolute -right-[7px] top-2 h-3.5 w-3.5 rounded-full border border-sky-400 bg-slate-950 shadow-[0_0_0_4px_rgba(56,189,248,0.2)]"></div>
+                  <h3 class="font-semibold text-slate-50 mb-1 text-base">موقف حاطب رضي الله عنه والجاسوسية</h3>
+                  <p class="text-[0.85rem] sm:text-[0.9rem] leading-7 text-slate-200/90">
+                    عِنْدَمَا اكْتُشِفَ أَمْرُ حَاطِبٍ بِالْجَاسُوسِيَّةِ، امْتَلَأَ قَلْبُ عُمَرَ رَضِيَ اللَّهُ عَنْهُ غَضَبًا، وَأَرَادَ الْقِصَاصَ،
+                    وَلَكِنَّهُ تَوَقَّفَ حِينَ سَمِعَ تَوْجِيهَ النَّبِيِّ ﷺ، فَعَرَفَ أَنَّ الرَّحْمَةَ فِي هَذَا الْمَوْطِنِ أَعْظَمُ عِوَضًا عِنْدَ اللَّهِ،
+                    فَانْحَنَى أَمَامَ حُكْمِ اللَّهِ، وَبَكَى خَشْيَةً وَإِيمَانًا.
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-2 text-[0.72rem] text-slate-300">
+                    <span class="chip border-sky-400/70 bg-sky-500/10">تقديم حكم الله</span>
+                    <span class="chip border-emerald-400/70 bg-emerald-500/10">غلبة الرحمة</span>
+                  </div>
+                </div>
+                <!-- مر الظهران -->
+                <div class="relative pl-0 pr-10">
+                  <div class="absolute -right-[7px] top-2 h-3.5 w-3.5 rounded-full border border-emerald-400 bg-slate-950 shadow-[0_0_0_4px_rgba(52,211,153,0.2)]"></div>
+                  <h3 class="font-semibold text-slate-50 mb-1 text-base">مَرُّ الظَّهْرَانِ وأبو سفيان</h3>
+                  <p class="text-[0.85rem] sm:text-[0.9rem] leading-7 text-slate-200/90">
+                    حِينَ خَشِيَ أَبُو سُفْيَانَ عَلَى نَفْسِهِ، كَانَ عُمَرُ عَلَى وَشْكِ إِقَامَةِ الْقِصَاصِ، ثُمَّ رَجَعَ لِلنَّبِيِّ ﷺ وَاسْتَشَارَهُ،
+                    فَدَلَّهُ عَلَى الرَّحْمَةِ، فَحَفِظَ الدِّمَاءَ، وَأَثْبَتَ أَنَّ الْعَدْلَ يَحْتَاجُ إِلَى حِكْمَةٍ تُوَجِّهُهُ وَلَا يَنْفَصِلُ عَنِ الرَّحْمَةِ.
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-2 text-[0.72rem] text-slate-300">
+                    <span class="chip border-emerald-400/70 bg-emerald-500/10">استشارة النبي ﷺ</span>
+                    <span class="chip border-slate-500/80 bg-slate-800/80">حفظ الدماء</span>
+                  </div>
+                </div>
+                <!-- حنين -->
+                <div class="relative pl-0 pr-10">
+                  <div class="absolute -right-[7px] top-2 h-3.5 w-3.5 rounded-full border-amber-400 border bg-slate-950 shadow-[0_0_0_4px_rgba(250,204,21,0.18)]"></div>
+                  <h3 class="font-semibold text-slate-50 mb-1 text-base">ثباته في غزوة حنين</h3>
+                  <p class="text-[0.85rem] sm:text-[0.9rem] leading-7 text-slate-200/90">
+                    فِي غَزْوَةِ حُنَيْنٍ حِينَ ارْتَبَكَ كَثِيرٌ مِنَ الْمُسْلِمِينَ وَانْهَارُوا أَمَامَ الْمُشْرِكِينَ، بَقِيَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ
+                    ثَابِتًا بِجَانِبِ النَّبِيِّ ﷺ، يُثَبِّتُ الْقِلَّةَ الصَّامِدَةَ، وَيُشَارِكُ فِي الْقِتَالِ، ثُمَّ يُسَاهِمُ فِي تَقْسِيمِ الْغَنَائِمِ وَالْمَالِ
+                    بِعَدْلٍ وَتَوَاضُعٍ، خَالِصًا لِوَجْهِ اللَّهِ تَعَالَى.
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-2 text-[0.72rem] text-slate-300">
+                    <span class="chip border-amber-400/70 bg-amber-500/10">ثبات عند الاختبار</span>
+                    <span class="chip border-emerald-400/70 bg-emerald-500/10">عدل في الغنائم</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion for Deep Reading -->
+          <div class="space-y-4">
+            <div class="accordion-item" data-acc>
+              <button class="w-full flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5 text-right">
+                <div class="flex flex-col text-sm sm:text-[0.95rem]">
+                  <span class="font-semibold text-slate-50">ما الذي يميز شدة عمر رضي الله عنه؟</span>
+                  <span class="text-[0.8rem] text-slate-300/90 mt-0.5">شدة منضبطة بهدي الوحي وتوجيه النبي ﷺ</span>
+                </div>
+                <span class="text-sky-300 text-xl flex-shrink-0 rotate-0 transition-transform duration-200" data-acc-icon>+</span>
+              </button>
+              <div class="accordion-body px-4 pb-3 sm:px-5 sm:pb-4 text-[0.85rem] leading-7 text-slate-200">
+                لَمْ تَكُنْ شِدَّتُهُ فِي نَفْسِهِ أَوْ لِحَظِّ دُنْيَا، بَلْ شِدَّةٌ فِي نُصْرَةِ الْحَقِّ، مَقْرُونَةٌ بِالِاسْتِجَابَةِ الْفَوْرِيَّةِ
+                لِتَوْجِيهِ النَّبِيِّ ﷺ. فَكُلَّمَا بَيَّنَ لَهُ الرَّسُولُ وَجْهَ الرَّحْمَةِ أَوِ الْحِكْمَةِ فِي مَوْطِنٍ مَا، انْقَادَ لِذَلِكَ
+                بِقَلْبٍ خَاشِعٍ، مُسْتَحْضِرًا أَنَّ رِضَا اللَّهِ فَوْقَ كُلِّ شَيْءٍ.
+              </div>
+            </div>
+
+            <div class="accordion-item" data-acc>
+              <button class="w-full flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5 text-right">
+                <div class="flex flex-col text-sm sm:text-[0.95rem]">
+                  <span class="font-semibold text-slate-50">كيف جمع بين الشجاعة والرحمة؟</span>
+                  <span class="text-[0.8rem] text-slate-300/90 mt-0.5">قوة في الميدان، ولين ورحمة عند الحكم والقضاء</span>
+                </div>
+                <span class="text-sky-300 text-xl flex-shrink-0 rotate-0 transition-transform duration-200" data-acc-icon>+</span>
+              </button>
+              <div class="accordion-body px-4 pb-3 sm:px-5 sm:pb-4 text-[0.85rem] leading-7 text-slate-200">
+                كَانَ شُجَاعًا فِي الْقِتَالِ وَالْمَوَاقِفِ الْحَاسِمَةِ، وَفِي نَفْسِ الْوَقْتِ رَحِيمًا حِينَ يَتَعَلَّقُ الْأَمْرُ بِالْحُكْمِ
+                عَلَى النَّاسِ أَوْ بِالْمَصَالِحِ الْعَامَّةِ؛ فَيَقِفُ مَعَ الضَّعِيفِ، وَيُقَدِّرُ ظُرُوفَ النَّاسِ، وَلَا يَنْسَى أَبَدًا أَنَّهُ
+                مَسْؤُولٌ بَيْنَ يَدَيِ اللَّهِ تَعَالَى.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Justice & Public Wealth -->
+      <section id="justice" class="section-anchor mb-14 sm:mb-20 fade-in-up">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-slate-50 mb-1">العدل والمال العام</h2>
+            <p class="text-sm sm:text-base text-slate-300">
+              سِيَاسَةٌ قَائِمَةٌ عَلَى الْمُرَاقَبَةِ الذَّاتِيَّةِ، وَحِفْظِ حُقُوقِ النَّاسِ، وَصِيَانَةِ بَيْتِ الْمَالِ.
+            </p>
+          </div>
+          <span class="badge-soft text-xs">نموذج في النزاهة والشفافية</span>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-3">
+          <!-- Card 1 -->
+          <article class="glass-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-semibold mb-2 text-slate-50">مراقبة النفس والأهل</h3>
+              <p class="text-[0.88rem] sm:text-[0.9rem] leading-7 text-slate-200">
+                لَمْ يَقْتَصِرْ عَدْلُهُ عَلَى النَّاسِ فَقَطْ، بَلْ بَدَأَ بِنَفْسِهِ وَأَهْلِهِ، فَكَانَ يُراقِبُ مَا يَدْخُلُ عَلَيْهِمْ مِنْ أَمْوَالٍ
+                أَوْ مَنَافِعَ، وَلَا يَرْضَى أَنْ يَسْتَغِلَّ أَحَدٌ مَكَانَتَهُ أَوْ قُرْبَهُ مِنْهُ لِظُلْمٍ أَوْ مَنْفَعَةٍ غَيْرِ مَشْرُوعَةٍ.
+              </p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-700/80 text-[0.8rem] text-slate-300 flex flex-wrap gap-2">
+              <span class="chip">البدء بالنفس</span>
+              <span class="chip">مسؤولية الأسرة</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="glass-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-semibold mb-2 text-slate-50">حفظ المال العام</h3>
+              <p class="text-[0.88rem] sm:text-[0.9rem] leading-7 text-slate-200">
+                كَانَ حَرِيصًا عَلَى أَنْ يُرَدَّ كُلُّ مَالٍ لَا يَكُونُ مَشْرُوعًا إِلَى بَيْتِ الْمَالِ، وَأَنْ تُقْسَمَ الْغَنَائِمُ وَالْأَمْوَالُ
+                بَيْنَ النَّاسِ بِالْحَقِّ، لَا فَرْقَ عِنْدَهُ بَيْنَ قَرِيبٍ وَبَعِيدٍ، وَلَا بَيْنَ كَبِيرٍ وَصَغِيرٍ؛ فَالْمِيزَانُ عِنْدَهُ هُوَ رِضَا اللَّهِ.
+              </p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-700/80 text-[0.8rem] text-slate-300 flex flex-wrap gap-2">
+              <span class="chip">صيانة بيت المال</span>
+              <span class="chip">مساواة بين الناس</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="glass-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-semibold mb-2 text-slate-50">روح العدل في كل تصرف</h3>
+              <p class="text-[0.88rem] sm:text-[0.9rem] leading-7 text-slate-200">
+                ظَهَرَ حِرْصُهُ عَلَى رِضَا اللَّهِ فِي كُلِّ تَصَرُّفٍ؛ فَلَا يَرْضَى أَنْ يُظْلَمَ أَحَدٌ، وَلَا أَنْ يُقَدَّمَ أَحَدٌ لِهَوًى
+                أَوْ لِمَصْلَحَةٍ عَارِضَةٍ، بَلْ كَانَ الْمِعْيَارُ عِنْدَهُ الْحَقُّ وَالْعَدْلُ، مَعَ خَوْفٍ دَائِمٍ مِنَ السُّؤَالِ يَوْمَ الْقِيَامَةِ.
+              </p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-700/80 text-[0.8rem] text-slate-300 flex flex-wrap gap-2">
+              <span class="chip">خوف من الآخرة</span>
+              <span class="chip">عدالة شاملة</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Leadership & Wisdom -->
+      <section id="leadership" class="section-anchor mb-14 sm:mb-20 fade-in-up">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-slate-50 mb-1">الحكمة والقيادة</h2>
+            <p class="text-sm sm:text-base text-slate-300">
+              قِيَادَةٌ تَجْمَعُ بَيْنَ الْحَزْمِ وَالتَّرَوِّي، وَبَيْنَ تَوْطِيدِ الْحَقِّ وَتَجَنُّبِ الْفِتْنَةِ.
+            </p>
+          </div>
+          <span class="badge-soft text-xs">إدارة دولة وأمة</span>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)]">
+          <div class="glass-card p-5 sm:p-6">
+            <h3 class="text-lg font-semibold mb-3 text-slate-50">ضبط الفتنة بعد مرض النبي ﷺ ووفاته</h3>
+            <p class="text-[0.9rem] leading-7 text-slate-200 mb-3">
+              عِنْدَمَا مَرِضَ النَّبِيُّ ﷺ وَاقْتَرَبَ أَجَلُهُ، كَانَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ حَرِيصًا عَلَى أَنْ لَا تَقَعَ فِتْنَةٌ
+              بَيْنَ الْمُسْلِمِينَ، فَخَشِيَ أَنْ يَكُونَ فِي بَعْضِ الْأَقْوَالِ أَوِ التَّوْصِيَاتِ مَا يُفْتَنُ بِهِ بَعْضُ النَّاسِ.
+            </p>
+            <p class="text-[0.9rem] leading-7 text-slate-200 mb-3">
+              وَعِنْدَ وَفَاةِ النَّبِيِّ ﷺ، ثَبَتَ مَعَ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُ فِي تَبْيِينِ الْحَقِّ لِلنَّاسِ،
+              وَتَأْكِيدِ أَنَّ الْعِبَادَةَ لِلَّهِ وَحْدَهُ، وَأَنَّ رِسَالَةَ النَّبِيِّ ﷺ قَدْ أَكْمَلَهَا اللَّهُ، فَكَانَ ذَلِكَ مِنْ أَعْظَمِ
+              مَوَاقِفِهِ فِي حِفْظِ عَقِيدَةِ التَّوْحِيدِ وَجَمْعِ الْقُلُوبِ عَلَى الْحَقِّ.
+            </p>
+            <p class="text-[0.9rem] leading-7 text-slate-200">
+              ثُمَّ بَرَزَتْ حِكْمَتُهُ فِي إِدَارَةِ شُؤُونِ الدَّوْلَةِ، وَالْحِرْصِ عَلَى اخْتِيَارِ الْقَادَةِ الْأَصْلَحِ، وَعَزْلِ
+              مَنْ يَرَى أَنَّ فِي عَزْلِهِ مَصْلَحَةً لِلْأُمَّةِ؛ كَمَا فَعَلَ مَعَ خَالِدِ بْنِ الْوَلِيدِ رَضِيَ اللَّهُ عَنْهُمَا، فَقَبِلَ النَّاسُ
+              ذَلِكَ لِعِلْمِهِمْ بِحِكْمَتِهِ وَإِخْلَاصِهِ.
+            </p>
+          </div>
+
+          <!-- Highlighted quote & checklist -->
+          <div class="space-y-4">
+            <div class="quote-card p-5 sm:p-6">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-xl">❝</span>
+                <span class="text-xs uppercase tracking-[0.15em] text-slate-400">مبدأ في القيادة</span>
+              </div>
+              <p class="text-[0.95rem] leading-8 text-slate-50 mb-3">
+                «أَنَّ الْقِيَادَةَ الْحَقَّةَ لَا تَكُونُ إِلَّا بِالْإِيمَانِ وَالْحِكْمَةِ، وَأَنَّ رِضَا اللَّهِ فَوْقَ كُلِّ اعْتِبَارٍ».
+              </p>
+              <p class="text-[0.85rem] leading-7 text-slate-300">
+                أَثْبَتَتْ سِيرَتُهُ أَنَّ الْقَائِدَ إِذَا قَدَّمَ آخِرَتَهُ عَلَى دُنْيَاهُ، وَالْحَقَّ عَلَى الْهَوَى، صَارَ قُدْوَةً خَالِدَةً
+                فِي قُلُوبِ النَّاسِ مَهْمَا تَقَادَمَ الزَّمَانُ.
+              </p>
+            </div>
+
+            <div class="glass-card p-5 sm:p-5.5">
+              <h3 class="text-sm font-semibold text-slate-50 mb-2">ملامح قيادته رضي الله عنه</h3>
+              <ul class="space-y-2.5 text-[0.86rem] text-slate-200">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+                  <span>حزمٌ في القرار مع استعداد دائم للرُّجُوعِ إِلَى الْحَقِّ.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.9)]"></span>
+                  <span>تقديم مصلحة الأمة والدولة على مصلحة الأشخاص والذوات.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(250,204,21,0.9)]"></span>
+                  <span>حرص على وحدة الصف وتجنّب كل ما يُفْضِي إِلَى الْفِتْنَةِ وَالنِّزَاعِ.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal Life -->
+      <section id="personal" class="section-anchor mb-10 sm:mb-14 fade-in-up">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-slate-50 mb-1">حياته الخاصة والقدوة العملية</h2>
+            <p class="text-sm sm:text-base text-slate-300">
+              عِفَّةٌ وَصِدْقٌ وَمُحَاسَبَةٌ لِلنَّفْسِ، وَتَرْبِيَةٌ عَلَى الدِّينِ وَالْخُلُقِ الْحَسَنِ.
+            </p>
+          </div>
+          <span class="badge-soft text-xs">تربية نفس وأهل</span>
+        </div>
+
+        <div class="glass-card p-5 sm:p-6 mb-6">
+          <p class="text-[0.9rem] leading-7 text-slate-200 mb-3">
+            فِي حَيَاتِهِ الْخَاصَّةِ، كَانَ قُدْوَةً فِي الْعِفَّةِ وَالصِّدْقِ وَالزُّهْدِ، يُحَاسِبُ نَفْسَهُ وَأَهْلَهُ عَلَى كُلِّ تَصَرُّفٍ،
+            وَيَحْرِصُ عَلَى أَنْ تَكُونَ الْبَيْتُ مَدْرَسَةً فِي الدِّينِ وَالْخُلُقِ الْحَسَنِ، لِيَكُونَ أَقْرَبَ النَّاسِ إِلَيْهِمْ قُدْوَةً فِي الْخَيْرِ.
+          </p>
+          <p class="text-[0.9rem] leading-7 text-slate-200">
+            فَكَانَ مَحْبُوبًا بَيْنَ الْمُسْلِمِينَ، مَوْضِعَ احْتِرَامِهِمْ، لِأَنَّهُ يُعَلِّمُهُمْ بِحَالِهِ قَبْلَ مَقَالِهِ،
+            وَيُثْبِتُ بِسِيرَتِهِ أَنَّ الْقُدْوَةَ الْحَسَنَةَ تَبْقَى خَالِدَةً فِي النُّفُوسِ مَهْمَا تَقَدَّمَ الزَّمَنُ.
+          </p>
+        </div>
+
+        <!-- Closing -->
+        <div class="flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+          <div class="text-sm sm:text-[0.95rem] leading-7 text-slate-200">
+            <p class="mb-2">
+              هَكَذَا عَاشَ عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ؛ مِثَالًا لِلْعَدْلِ وَالشَّجَاعَةِ وَالرَّحْمَةِ،
+              يُرَبِّي النَّاسَ عَلَى أَنَّ رِضَا اللَّهِ هُوَ الْغَايَةُ الْعُلْيَا، وَأَنَّ الْقِيَادَةَ لَا تَصْلُحُ إِلَّا بِالْإِيمَانِ وَالْحِكْمَةِ.
+            </p>
+            <p class="text-sky-200/95">
+              سِيرَتُهُ دَعْوَةٌ دَائِمَةٌ لِكُلِّ مُؤْمِنٍ وَقَائِدٍ وَمُرَبٍّ أَنْ يَجْعَلَ مِنْهَا نَهْجًا فِي الْحَيَاةِ، لَا مَجَرَّدَ قِصَّةٍ تُرْوَى.
+            </p>
+          </div>
+          <button class="btn-primary text-xs sm:text-sm mt-1 md:mt-0" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            العودة إلى بداية السيرة
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="border-t border-slate-800/80 pt-4 mt-10 text-[0.75rem] text-slate-400 flex flex-wrap items-center justify-between gap-3">
+        <span>صفحة قراءة متجاوبة عن سيرة الفاروق عمر بن الخطاب رضي الله عنه.</span>
+        <span class="text-slate-500/90">مستوحاة من النص الأصلي مع تحسينات في العرض والتنسيق.</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // Fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in-up');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => fadeObserver.observe(el));
+
+    // Accordion behavior
+    document.querySelectorAll('[data-acc]').forEach(item => {
+      const btn = item.querySelector('button');
+      const body = item.querySelector('.accordion-body');
+      const icon = item.querySelector('[data-acc-icon]');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('active');
+        document.querySelectorAll('[data-acc]').forEach(other => {
+          if (other !== item) {
+            other.classList.remove('active');
+            const b = other.querySelector('.accordion-body');
+            const i = other.querySelector('[data-acc-icon]');
+            b.style.maxHeight = null;
+            b.classList.remove('open');
+            if (i) i.style.transform = 'rotate(0deg)';
+          }
+        });
+        if (!isOpen) {
+          item.classList.add('active');
+          body.classList.add('open');
+          body.style.maxHeight = body.scrollHeight + 'px';
+          icon.style.transform = 'rotate(45deg)';
+        } else {
+          item.classList.remove('active');
+          body.classList.remove('open');
+          body.style.maxHeight = null;
+          icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+
+    // Navbar active link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    function setActiveNav() {
+      let currentId = '';
+      const offset = 120;
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top - offset <= 0 && rect.bottom - offset > 0) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const id = href.slice(1);
+        if (id === currentId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', setActiveNav);
+
+    // Reading progress bar
+    const readingBar = document.getElementById('readingBar');
+    function updateReadingBar() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = window.scrollY || window.pageYOffset;
+      const progress = docHeight > 0 ? (scrolled / docHeight) * 100 : 0;
+      readingBar.style.width = progress + '%';
+    }
+    window.addEventListener('scroll', updateReadingBar);
+
+    // Mobile nav toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobilePanel = document.getElementById('mobileNavPanel');
+    const iconOpen = document.getElementById('mobileMenuIconOpen');
+    const iconClose = document.getElementById('mobileMenuIconClose');
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = !mobilePanel.classList.contains('hidden');
+      if (isOpen) {
+        mobilePanel.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      } else {
+        mobilePanel.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      }
+    });
+    // Close mobile nav on link click
+    mobilePanel.querySelectorAll('a.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobilePanel.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Theme toggle (soft light/dark for reading)
+    function applyTheme(isLight) {
+      if (isLight) {
+        document.documentElement.style.setProperty('--bg-main', 'radial-gradient(circle at top left, #f9fafb, #e5e7eb 55%, #d1d5db 100%)');
+        document.documentElement.style.setProperty('--card-bg', 'rgba(248, 250, 252, 0.95)');
+        document.documentElement.style.setProperty('--border-subtle', 'rgba(148, 163, 184, 0.5)');
+        document.documentElement.style.setProperty('--text-main', '#020617');
+        document.documentElement.style.setProperty('--text-muted', '#6b7280');
+        document.body.classList.remove('text-slate-100');
+        document.body.classList.add('text-slate-900');
+      } else {
+        document.documentElement.style.setProperty('--bg-main', 'radial-gradient(circle at top left, #0f172a, #020617 55%, #000000 100%)');
+        document.documentElement.style.setProperty('--card-bg', 'rgba(15, 23, 42, 0.92)');
+        document.documentElement.style.setProperty('--border-subtle', 'rgba(148, 163, 184, 0.25)');
+        document.documentElement.style.setProperty('--text-main', '#e5e7eb');
+        document.documentElement.style.setProperty('--text-muted', '#9ca3af');
+        document.body.classList.remove('text-slate-900');
+        document.body.classList.add('text-slate-100');
+      }
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      const iconM = document.getElementById('themeIconMobile');
+      const labelM = document.getElementById('themeLabelMobile');
+      if (isLight) {
+        if (icon) icon.textContent = '☀';
+        if (label) label.textContent = 'وضع القراءة النهاري';
+        if (iconM) iconM.textContent = '☀';
+        if (labelM) labelM.textContent = 'وضع القراءة النهاري';
+      } else {
+        if (icon) icon.textContent = '☾';
+        if (label) label.textContent = 'وضع القراءة الليلي';
+        if (iconM) iconM.textContent = '☾';
+        if (labelM) labelM.textContent = 'وضع القراءة الليلي';
+      }
+      localStorage.setItem('omarThemeLight', isLight ? '1' : '0');
+    }
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const savedTheme = localStorage.getItem('omarThemeLight');
+    if (savedTheme === '1') {
+      applyTheme(true);
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const currentlyLight = localStorage.getItem('omarThemeLight') === '1';
+        applyTheme(!currentlyLight);
+      });
+    }
+    if (themeToggleMobile) {
+      themeToggleMobile.addEventListener('click', () => {
+        const currentlyLight = localStorage.getItem('omarThemeLight') === '1';
+        applyTheme(!currentlyLight);
+      });
+    }
+  </script>
+</body>
+</html>
